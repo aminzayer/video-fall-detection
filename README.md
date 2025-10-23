@@ -1,24 +1,44 @@
-# video-fall-detection
-OpenCv project to detect a person fall in videos with haarcascade
+# Fall Detection System
 
-# Prerequesite
-Packages used:
-- python==2.7.7
-- numpy==1.14.5
-- opencv-python==3.4.1.15
-- pylint==1.9.2
-- scikit-learn==0.19.1
+This project is an OpenCV-based fall detection system that analyzes video streams to identify potential fall events.
 
-# How it works
-For each frame readed of the video corverted into gray, is removed the background, finded the contour and drawed the contours.
-If the heigh of the contour is lower than width, it may be a fall and we add 1 to a count, if the count is greater than 10, will be drawed a rectangle to the possible person fallen.
+## Prerequisites
 
-# How to contribute
-To contribute to this project make the following guide:
-- Fork this repository, It will create a copy of the repository into  your account.
-- Clone the forked repository. (`git clone https://github.com/my-user/video-fall-detection.git`)
-- Create your awesome code!
-- Commit and push the changes.
-- Create a pull request via Github. (Go to the forked repo and press the `Pull request` button)
+- Python 3.x
+- OpenCV-Python
+- NumPy
 
-Fell free to contribute ;)
+You can install the required packages using pip:
+
+```bash
+pip install opencv-python numpy
+```
+
+## How It Works
+
+The system processes a video file by converting each frame to grayscale and applying background subtraction to isolate moving objects. It then identifies contours in the foreground and analyzes their dimensions to detect falls.
+
+A fall is suspected when the width of the bounding box of the largest contour is greater than its height. When this condition persists for a certain number of frames, the system flags a fall event and displays a "Fall Detected" message on the video stream.
+
+## How to Run
+
+To run the fall detection system, use the following command:
+
+```bash
+python3 src/fall_detection.py --video /path/to/your/video.mp4
+```
+
+If you do not provide a video path, the system will use the default video located at `data/queda.mp4`.
+
+## How to Contribute
+
+We welcome contributions to this project. To contribute, please follow these steps:
+
+1. Fork this repository to create a copy on your account.
+2. Clone your forked repository: `git clone https://github.com/your-username/video-fall-detection.git`
+3. Create a new branch for your feature or bug fix.
+4. Make your changes and commit them with a clear and descriptive message.
+5. Push your changes to your forked repository.
+6. Create a pull request on GitHub, and we will review your contribution.
+
+Feel free to contribute and help us improve this project!
