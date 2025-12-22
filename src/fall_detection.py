@@ -16,7 +16,8 @@ def process_frame(frame, fgbg):
     """
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
     fgmask = fgbg.apply(gray)
-    contours, _ = cv2.findContours(fgmask, cv2.RETR_TREE, cv2.CHAIN_APPROX_SIMPLE)
+    # ⚡ Bolt: Use RETR_EXTERNAL to find only outer contours for performance.
+    contours, _ = cv2.findContours(fgmask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     if not contours:
         return None
     areas = [cv2.contourArea(c) for c in contours]
